@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Details - MyHealthMate</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .profile-details-main {
+            max-width: 420px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 1.2rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 2rem 1.5rem 2rem 1.5rem;
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #1976d2;
+            cursor: pointer;
+        }
+        .profile-details-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1976d2;
+            margin-bottom: 1.5rem;
+        }
+        .profile-details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .profile-details-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .profile-details-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-details-main">
+        <button class="back-btn" onclick="window.location.href='profile.html'" title="Back to Profile"><i class="fas fa-arrow-left"></i></button>
+        <div class="profile-details-title">Profile Details</div>
+        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:1.2rem;">
+            <img id="profile-photo-preview" src="HealthMate_files/logo.png" alt="Profile Photo" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #43e97b;margin-bottom:0.7rem;">
+            <input type="file" id="profile-photo-input" accept="image/*" style="display:none;">
+            <button type="button" onclick="document.getElementById('profile-photo-input').click();" style="background:#1976d2;color:#fff;border:none;border-radius:0.7rem;padding:0.5rem 1.2rem;font-size:1rem;cursor:pointer;">Change Photo</button>
+        </div>
+        <form id="profile-details-form" class="profile-details-list" autocomplete="off" style="display:flex;flex-direction:column;gap:0;">
+            <label style="padding:1rem 0;border-bottom:1px solid #f0f0f0;font-size:1.1rem;color:#333;"><strong>Name:</strong> <input type="text" name="name" value="User Name" style="border:none;background:transparent;font-size:1.1rem;color:#333;width:70%;outline:none;"></label>
+            <label style="padding:1rem 0;border-bottom:1px solid #f0f0f0;font-size:1.1rem;color:#333;"><strong>Email:</strong> <input type="email" name="email" value="user@email.com" style="border:none;background:transparent;font-size:1.1rem;color:#333;width:70%;outline:none;"></label>
+            <label style="padding:1rem 0;border-bottom:1px solid #f0f0f0;font-size:1.1rem;color:#333;"><strong>Age:</strong> <input type="number" name="age" value="25" min="0" style="border:none;background:transparent;font-size:1.1rem;color:#333;width:70%;outline:none;"></label>
+            <label style="padding:1rem 0;border-bottom:1px solid #f0f0f0;font-size:1.1rem;color:#333;"><strong>Weight:</strong> <input type="number" name="weight" value="70" min="0" style="border:none;background:transparent;font-size:1.1rem;color:#333;width:60px;outline:none;"> kg</label>
+            <label style="padding:1rem 0;border-bottom:1px solid #f0f0f0;font-size:1.1rem;color:#333;"><strong>Height:</strong> <input type="number" name="height" value="175" min="0" style="border:none;background:transparent;font-size:1.1rem;color:#333;width:60px;outline:none;"> cm</label>
+            <label style="padding:1rem 0;border-bottom:1px solid #f0f0f0;font-size:1.1rem;color:#333;"><strong>Phone Number:</strong> <input type="tel" name="phone" value="" placeholder="Enter phone number" style="border:none;background:transparent;font-size:1.1rem;color:#333;width:70%;outline:none;"></label>
+            <label style="padding:1rem 0;border-bottom:1px solid #f0f0f0;font-size:1.1rem;color:#333;"><strong>Address:</strong> <input type="text" name="address" value="" placeholder="Enter address" style="border:none;background:transparent;font-size:1.1rem;color:#333;width:70%;outline:none;"></label>
+            <button type="submit" style="margin-top:2rem;padding:0.9rem 0;font-size:1.1rem;font-weight:600;background:#1976d2;color:#fff;border:none;border-radius:0.7rem;cursor:pointer;transition:background 0.2s;">Save</button>
+        </form>
+        <div id="save-message" style="text-align:center;color:#27ae60;font-weight:500;margin-top:1rem;display:none;">Profile saved!</div>
+    </div>
+    <script>
+    document.getElementById('profile-details-form').onsubmit = function(e) {
+        e.preventDefault();
+        document.getElementById('save-message').style.display = 'block';
+        setTimeout(() => { document.getElementById('save-message').style.display = 'none'; }, 2000);
+    };
+    document.getElementById('profile-photo-input').onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                document.getElementById('profile-photo-preview').src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    </script>
+</body>
+</html> 

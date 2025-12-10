@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Best Food Temperatures</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .temp-container {
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 16px rgba(44, 62, 80, 0.08);
+      padding: 2.5rem 2rem;
+      max-width: 700px;
+      width: 100%;
+      margin: 40px 0;
+    }
+    h2, h3 { color: #1976d2; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+    }
+    th, td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: left;
+    }
+    th { background: #f5f7fa; }
+    .tip { color: #27ae60; font-size: 1em; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="temp-container">
+    <a href="index.html" style="display:inline-block;margin-bottom:1.5rem;padding:0.7rem 1.5rem;background:#1976d2;color:#fff;border-radius:0.6rem;font-weight:500;font-size:1.1em;text-decoration:none;box-shadow:0 2px 8px rgba(25,118,210,0.10);transition:background 0.2s;">
+      <span style="margin-right:0.7em;font-size:1.1em;vertical-align:middle;">&#8592;</span> Back to Dashboard
+    </a>
+    <h2>Best Temperatures for Food Safety & Enjoyment</h2>
+    <p style="font-size:1.1em; color:#444;">Keeping food at the right temperature is important for safety and taste. Here are the best temperatures for storing and eating different foods:</p>
+
+    <hr style="margin:30px 0;">
+    <h3>Check Food Temperature</h3>
+    <div style="margin-top:1.5rem; display:flex; gap:1rem; align-items:center;">
+      <input type="number" id="foodTempInput" placeholder="Enter temperature (°C)" style="padding:0.7rem; border-radius:0.5rem; border:1.5px solid #ddd; font-size:1rem;">
+      <button id="checkTempBtn" style="padding:0.7rem 1.5rem; background:#2ecc71; color:#fff; border:none; border-radius:0.5rem; font-size:1rem; cursor:pointer; transition:background 0.2s;">Check Temperature</button>
+    </div>
+    <p id="tempResult" style="margin-top:1rem; font-size:1.1em; font-weight:600;"></p>
+
+    <!-- Temperature Bar -->
+    <div class="temp-bar-container" style="width: 100%; height: 40px; margin-top: 1.5rem; border-radius: 0.5rem; overflow: hidden; position: relative; box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);">
+      <div class="temp-bar-segment freezing" style="background: #3498db; width: 20%; height: 100%; float: left; position: relative;"><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 0.9em; font-weight: bold;">&lt;0°C</span></div>
+      <div class="temp-bar-segment refrigeration" style="background: #2ecc71; width: 10%; height: 100%; float: left; position: relative;"><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 0.9em; font-weight: bold;">0-4°C</span></div>
+      <div class="temp-bar-segment danger-zone" style="background: #e74c3c; width: 50%; height: 100%; float: left; position: relative;"><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 0.9em; font-weight: bold;">4-60°C Danger Zone</span></div>
+      <div class="temp-bar-segment hot-holding" style="background: #2ecc71; width: 20%; height: 100%; float: left; position: relative;"><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 0.9em; font-weight: bold;">&gt;60°C</span></div>
+      <div id="temp-indicator" style="position: absolute; top: 0; left: 0; height: 100%; width: 3px; background: #333; z-index: 10; display: none;"></div>
+    </div>
+    <div style="margin-top: 0.8rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span style="display: inline-block; width: 20px; height: 20px; background: #3498db; border-radius: 3px;"></span> Freezing (Safe Storage)
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span style="display: inline-block; width: 20px; height: 20px; background: #2ecc71; border-radius: 3px;"></span> Safe (Refrigeration/Hot Holding)
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span style="display: inline-block; width: 20px; height: 20px; background: #e74c3c; border-radius: 3px;"></span> Danger Zone (Avoid)
+      </div>
+    </div>
+
+    <h3>Safe Storage Temperatures</h3>
+    <table>
+      <tr><th>Food</th><th>Best Storage Temperature</th></tr>
+      <tr><td>Refrigerated foods (milk, eggs, leftovers, meat, fish)</td><td>0°C to 4°C (32°F to 40°F)</td></tr>
+      <tr><td>Frozen foods</td><td>-18°C (0°F) or below</td></tr>
+      <tr><td>Dry foods (grains, flour, rice)</td><td>Cool, dry place (below 25°C/77°F)</td></tr>
+      <tr><td>Hot foods (to keep hot)</td><td>Above 60°C (140°F)</td></tr>
+    </table>
+    <div class="tip">Tip: Always refrigerate perishable foods quickly to keep them safe.</div>
+
+    <h3>Best Temperatures to Eat Food</h3>
+    <table>
+      <tr><th>Food</th><th>Best Eating Temperature</th></tr>
+      <tr><td>Hot meals (soups, curries, rice, cooked meat)</td><td>Above 60°C (140°F) – hot and steaming</td></tr>
+      <tr><td>Cold foods (salads, desserts, fruits)</td><td>Below 5°C (41°F) – cool and fresh</td></tr>
+      <tr><td>Beverages (tea, coffee)</td><td>60°C to 70°C (140°F to 158°F) – warm, not scalding</td></tr>
+      <tr><td>Baby food/milk</td><td>Body temperature (about 37°C/98.6°F)</td></tr>
+    </table>
+    <div class="tip">Tip: Hot food should be eaten hot, and cold food should be eaten cold to avoid germs and enjoy the best taste.</div>
+
+    <h3>Why Temperature Matters</h3>
+    <ul>
+      <li>Keeping food too warm or too cold can let germs grow and cause illness.</li>
+      <li>Eating food at the right temperature makes it taste better and is safer for your health.</li>
+      <li>Always reheat leftovers until they are steaming hot all the way through.</li>
+    </ul>
+  </div>
+  <script>
+    const tempInput = document.getElementById('foodTempInput');
+    const checkBtn = document.getElementById('checkTempBtn');
+    const tempResult = document.getElementById('tempResult');
+
+    const tempBarContainer = document.querySelector('.temp-bar-container');
+    const tempIndicator = document.getElementById('temp-indicator');
+
+    checkBtn.addEventListener('click', () => {
+      const temperature = parseFloat(tempInput.value);
+      if (isNaN(temperature)) {
+        tempResult.textContent = 'Please enter a valid number.';
+        tempResult.style.color = '#e74c3c';
+        tempIndicator.style.display = 'none';
+        return;
+      }
+
+      // Simple mapping for indicator position (adjust ranges based on bar width)
+      let indicatorPosition = 0; // in percentage
+      if (temperature < 0) {
+        indicatorPosition = (temperature / -20) * 20; // Assuming -20C is left edge of freezing segment
+        indicatorPosition = Math.max(0, Math.min(20, indicatorPosition));
+      } else if (temperature >= 0 && temperature <= 4) {
+        indicatorPosition = 20 + (temperature / 4) * 10; // 20% is start of ref, 10% width
+        indicatorPosition = Math.max(20, Math.min(30, indicatorPosition));
+      } else if (temperature > 4 && temperature < 60) {
+        indicatorPosition = 30 + ((temperature - 4) / 56) * 50; // 30% is start of danger, 50% width
+        indicatorPosition = Math.max(30, Math.min(80, indicatorPosition));
+      } else if (temperature >= 60) {
+        indicatorPosition = 80 + ((temperature - 60) / 40) * 20; // 80% is start of hot, 20% width (assuming up to 100C)
+        indicatorPosition = Math.max(80, Math.min(100, indicatorPosition));
+      } else {
+         // Fallback for unexpected values, maybe center or hide
+         indicatorPosition = 50; // Center as a default
+      }
+
+      tempIndicator.style.left = `${indicatorPosition}%`;
+      tempIndicator.style.display = 'block';
+
+      // Update text result based on temperature and danger zone
+      if (temperature < 0) {
+        tempResult.textContent = `Temperature ${temperature}°C: Freezing (Safe for long-term storage).`;
+        tempResult.style.color = '#3498db';
+      } else if (temperature >= 0 && temperature <= 4) {
+        tempResult.textContent = `Temperature ${temperature}°C: Refrigeration Range (Safe for storage).`;
+        tempResult.style.color = '#2ecc71';
+      } else if (temperature > 4 && temperature < 60) {
+        tempResult.textContent = `Temperature ${temperature}°C: DANGER ZONE! Bacteria grow rapidly. Avoid keeping food at this temperature for extended periods.`;
+        tempResult.style.color = '#e74c3c';
+      } else if (temperature >= 60) {
+        tempResult.textContent = `Temperature ${temperature}°C: Hot Holding Range (Safe for serving hot food).`;
+        tempResult.style.color = '#2ecc71';
+      } else {
+         tempResult.textContent = `Temperature ${temperature}°C: Unknown safety status. Please refer to the guide above.`;
+         tempResult.style.color = '#888'; // Neutral color
+      }
+    });
+  </script>
+</body>
+</html> 

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Medical Appointment - MyHealthMate</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .appt-section { max-width:480px; margin:0 auto; background:#fff; border-radius:1rem; box-shadow:0 2px 8px rgba(0,0,0,0.07); padding:1.2rem 0.7rem 5rem 0.7rem; }
+        .appt-heading { font-size:1.4rem; font-weight:600; color:#2c3e50; margin-bottom:0.7rem; display:flex; align-items:center; justify-content:space-between; }
+        .appt-icons { display:flex; gap:1.2rem; }
+        .appt-search { width:100%; margin:1rem 0 1.2rem 0; }
+        .appt-search input { width:100%; padding:0.8rem 1rem; border-radius:0.7rem; border:1.5px solid #ddd; font-size:1rem; }
+        .appt-section-title { font-size:1.1rem; font-weight:600; margin:1.2rem 0 0.5rem 0; display:flex; align-items:center; justify-content:space-between; }
+        .appt-viewall { background:#e3f2fd; color:#1976d2; border:none; border-radius:1rem; padding:0.2rem 1.1rem; font-weight:500; font-size:0.98rem; cursor:pointer; }
+        .appt-cards-row { display:flex; gap:1rem; overflow-x:auto; padding-bottom:0.5rem; }
+        .appt-card, .appt-doctor-card, .appt-hospital-card { background:#fff; border-radius:1rem; box-shadow:0 2px 8px rgba(0,0,0,0.07); padding:1rem; min-width:160px; max-width:180px; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:0.5rem; }
+        .appt-card-icon { font-size:2.2rem; margin-bottom:0.5rem; }
+        .appt-card-title { font-weight:600; font-size:1.05rem; }
+        .appt-card-sub { font-size:0.95rem; color:#888; }
+        .appt-doctor-img { width:56px; height:56px; border-radius:50%; object-fit:cover; margin-bottom:0.5rem; }
+        .appt-doctor-name { font-weight:600; font-size:1.05rem; }
+        .appt-doctor-spec { font-size:0.97rem; color:#888; }
+        .appt-doctor-exp { font-size:0.93rem; color:#1976d2; margin-top:0.2rem; }
+        .appt-hospital-logo { width:38px; height:38px; object-fit:contain; margin-bottom:0.3rem; }
+        .appt-hospital-name { font-weight:600; font-size:1.02rem; }
+        .appt-hospital-loc { font-size:0.95rem; color:#888; }
+        @media (max-width:600px) { .appt-section { border-radius:0; box-shadow:none; padding:1.2rem 0.2rem 5rem 0.2rem; } }
+    </style>
+</head>
+<body style="background:#f4f7fa;">
+    <main>
+        <section class="appt-section">
+            <button onclick="window.location.href='index.html'" style="position:absolute;left:1.2rem;top:1.2rem;background:none;border:none;color:#1976d2;font-size:1.4rem;z-index:10;cursor:pointer;"><i class="fas fa-arrow-left"></i></button>
+            <div class="appt-heading" style="padding-left:2.2rem;">
+                <span>Book Medical Appointment</span>
+            </div>
+            <div class="appt-search">
+                <input type="text" placeholder="Search doctors, specializations, hospital/clinics">
+            </div>
+            <div class="appt-section-title">Doctor's specializations <button class="appt-viewall">View All <i class="fas fa-chevron-right"></i></button></div>
+            <div class="appt-cards-row">
+                <div class="appt-card">
+                    <span class="appt-card-icon"><i class="fas fa-user-md"></i></span>
+                    <div class="appt-card-title">General Physician</div>
+                    <div class="appt-card-sub">फिजिसियन डाक्टर</div>
+                </div>
+                <div class="appt-card">
+                    <span class="appt-card-icon"><i class="fas fa-venus"></i></span>
+                    <div class="appt-card-title">Female Health Doctor</div>
+                    <div class="appt-card-sub">महिला स्वास्थ्यको डाक्टर</div>
+                </div>
+                <div class="appt-card">
+                    <span class="appt-card-icon"><i class="fas fa-apple-alt"></i></span>
+                    <div class="appt-card-title">Dietician</div>
+                    <div class="appt-card-sub">डाइटिसियन</div>
+                </div>
+            </div>
+            <div class="appt-section-title">Doctors <button class="appt-viewall">View All <i class="fas fa-chevron-right"></i></button></div>
+            <div class="appt-cards-row">
+                <div class="appt-doctor-card">
+                    <div class="appt-doctor-name">Dr. Anil Bhatta</div>
+                    <div class="appt-doctor-spec">General Physician</div>
+                    <div class="appt-doctor-exp">9 Years of EXP</div>
+                </div>
+                <div class="appt-doctor-card">
+                    <div class="appt-doctor-name">Dr. Dhiraj lakandri</div>
+                    <div class="appt-doctor-spec">Laparoscopic surgeon</div>
+                    <div class="appt-doctor-exp">12 Years of EXP</div>
+                </div>
+                <div class="appt-doctor-card">
+                    <div class="appt-doctor-name">Dr. Bishal Bishwakarma</div>
+                    <div class="appt-doctor-spec">Gynecologist</div>
+                    <div class="appt-doctor-exp">8 Years of EXP</div>
+                </div>
+            </div>
+            <div class="appt-section-title">Hospitals & Clinics <button class="appt-viewall">View All <i class="fas fa-chevron-right"></i></button></div>
+            <div class="appt-cards-row">
+                <div class="appt-hospital-card" style="min-width:240px;max-width:260px;align-items:flex-start;text-align:left;">
+                    <img src="https://i.ibb.co/6bQ7QpP/alfacare-logo.png" class="appt-hospital-logo" alt="AlfaCare">
+                    <div class="appt-hospital-name">Alfa Health Care & Diagnostic Center</div>
+                    <div class="appt-hospital-loc">New Baneshwor, Kathmandu</div>
+                </div>
+                <div class="appt-hospital-card" style="min-width:240px;max-width:260px;align-items:flex-start;text-align:left;">
+                    <img src="https://i.ibb.co/6bQ7QpP/alfacare-logo.png" class="appt-hospital-logo" alt="AlfaCare">
+                    <div class="appt-hospital-name">Beta Medical Clinic</div>
+                    <div class="appt-hospital-loc">Lalitpur, Kathmandu</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <nav class="mobile-bottom-nav">
+      <button class="nav-btn active" data-page="home"><i class="fas fa-home"></i><span>Home</span></button>
+      <button class="nav-btn" data-page="history"><i class="fas fa-history"></i><span>History</span></button>
+      <button class="nav-btn" data-page="records"><i class="fas fa-file-medical-alt"></i><span>Records</span></button>
+      <button class="nav-btn" data-page="account"><i class="fas fa-user"></i><span>Account</span></button>
+    </nav>
+</body>
+</html> 

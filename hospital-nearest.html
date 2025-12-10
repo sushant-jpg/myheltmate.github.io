@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearest Hospital - MyHealthMate</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body { background: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; }
+    .nearest-hospital-container { max-width: 420px; margin: 3rem auto; background: #fff; border-radius: 1.2rem; box-shadow: 0 4px 24px rgba(0,0,0,0.10); padding: 2.2rem 1.5rem; text-align: center; }
+    .nearest-hospital-title { color: #1976d2; font-size: 1.5rem; font-weight: 700; margin-bottom: 1.2rem; }
+    .hospital-info { margin-bottom: 2rem; min-height: 120px; }
+    .hospital-name { font-size: 1.25rem; font-weight: 600; color: #27ae60; margin-bottom: 0.5rem; }
+    .hospital-address { color: #222; font-size: 1.05rem; margin-bottom: 0.7rem; }
+    .hospital-phone { color: #1976d2; font-size: 1.05rem; margin-bottom: 1.2rem; display: block; }
+    .hospital-actions { display: flex; gap: 1rem; justify-content: center; }
+    .hospital-actions a { background: #43e97b; color: #fff; border-radius: 0.7rem; padding: 0.7rem 1.4rem; font-size: 1.08rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: background 0.2s; }
+    .hospital-actions a:hover { background: #1976d2; }
+    .back-btn { margin-top: 2rem; background: #e3f2fd; color: #1976d2; border: none; border-radius: 0.7rem; padding: 0.7rem 1.4rem; font-size: 1.08rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .back-btn:hover { background: #1976d2; color: #fff; }
+    .loading { color: #1976d2; font-size: 1.1rem; margin: 2rem 0; }
+    .error-message { color: #e74c3c; font-size: 1.05rem; margin-bottom: 1.2rem; }
+  </style>
+</head>
+<body>
+  <div class="nearest-hospital-container">
+    <div class="nearest-hospital-title"><i class="fas fa-hospital"></i> Nearest Hospital</div>
+    <div id="status-message" class="loading">Detecting your location...</div>
+    <div class="hospital-info" id="hospital-info">
+      <!-- Hospital info will be injected here -->
+    </div>
+    <div class="hospital-actions" id="hospital-actions">
+      <!-- Action buttons will be injected here -->
+    </div>
+    <button class="back-btn" onclick="window.location.href='index.html'"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+  </div>
+  <script>
+    const hospitals = [
+      { name: 'Bir Hospital', address: 'Kanti Path, Kathmandu', phone: '+977-1-4221119', map: 'https://goo.gl/maps/6Qw6Qw6Qw6Qw6Qw6A', lat: 27.709, lng: 85.315 },
+      { name: 'Teaching Hospital', address: 'Maharajgunj, Kathmandu', phone: '+977-1-4412303', map: 'https://goo.gl/maps/7Qw7Qw7Qw7Qw7Qw7A', lat: 27.738, lng: 85.336 },
+      { name: 'Patan Hospital', address: 'Lagankhel, Lalitpur', phone: '+977-1-5522278', map: 'https://goo.gl/maps/8Qw8Qw8Qw8Qw8Qw8A', lat: 27.671, lng: 85.325 }
+    ];
+    function getDistance(lat1, lng1, lat2, lng2) {
+      const toRad = x => x * Math.PI / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng/2) * Math.sin(dLng/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    }
+    function showHospital(hospital, distance) {
+      document.getElementById('hospital-info').innerHTML = `
+        <div class="hospital-name">${hospital.name}</div>
+        <div class="hospital-address"><i class="fas fa-map-marker-alt"></i> ${hospital.address}</div>
+        <span class="hospital-phone"><i class="fas fa-phone"></i> <a href="tel:${hospital.phone}" style="color:#1976d2;text-decoration:underline;">${hospital.phone}</a></span>
+        <div style="color:#888;font-size:0.98rem;">Distance: ${distance ? distance.toFixed(2) + ' km' : 'N/A'}</div>
+      `;
+      document.getElementById('hospital-actions').innerHTML = `
+        <a href="${hospital.map}" target="_blank"><i class="fas fa-map-marker-alt"></i> Directions</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${hospital.lat},${hospital.lng}" target="_blank"><i class="fas fa-location-arrow"></i> Navigate</a>
+      `;
+    }
+    function findNearestHospital(userLat, userLng) {
+      let minDist = Infinity, nearest = null;
+      hospitals.forEach(h => {
+        const dist = getDistance(userLat, userLng, h.lat, h.lng);
+        if (dist < minDist) {
+          minDist = dist;
+          nearest = h;
+        }
+      });
+      showHospital(nearest, minDist);
+    }
+    function showError(msg) {
+      document.getElementById('status-message').innerHTML = `<span class='error-message'><i class='fas fa-exclamation-triangle'></i> ${msg}</span>`;
+    }
+    function clearStatus() {
+      document.getElementById('status-message').innerHTML = '';
+    }
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          clearStatus();
+          findNearestHospital(pos.coords.latitude, pos.coords.longitude);
+        },
+        err => {
+          console.error('Geolocation error:', err);
+          showError('Could not access your location. Showing default hospital.');
+          showHospital(hospitals[0], null);
+        }
+      );
+    } else {
+      showError('Geolocation is not supported by your browser. Showing default hospital.');
+      showHospital(hospitals[0], null);
+    }
+  </script>
+</body>
+</html> 

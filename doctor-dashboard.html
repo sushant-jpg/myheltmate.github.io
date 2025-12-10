@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard - MyHealthMate</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .doctor-dashboard-container {
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 16px rgba(44, 62, 80, 0.08);
+      padding: 2.5rem 2rem;
+      max-width: 900px;
+      width: 100%;
+      margin: 40px 0;
+    }
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .dashboard-title {
+      font-size: 2rem;
+      color: #1976d2;
+      font-weight: 600;
+    }
+    .dashboard-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .dashboard-card {
+      background: #f8f9fa;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px rgba(25,118,210,0.07);
+      padding: 2rem 1.2rem;
+      text-align: center;
+      transition: box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .dashboard-card:hover {
+      box-shadow: 0 4px 16px rgba(25,118,210,0.13);
+    }
+    .dashboard-card .icon {
+      font-size: 2.5rem;
+      color: #27ae60;
+      margin-bottom: 0.7rem;
+    }
+    .dashboard-card .title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+    .dashboard-card .count {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1976d2;
+    }
+    @media (max-width: 700px) {
+      .doctor-dashboard-container { padding: 1rem; }
+      .dashboard-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doctor-dashboard-container">
+    <a href="login.html" style="display:inline-block;margin-bottom:1.5rem;padding:0.7rem 1.5rem;background:#1976d2;color:#fff;border-radius:0.6rem;font-weight:500;font-size:1.1em;text-decoration:none;box-shadow:0 2px 8px rgba(25,118,210,0.10);transition:background 0.2s;">
+      <span style="margin-right:0.7em;font-size:1.1em;vertical-align:middle;">&#8592;</span> Back to Login
+    </a>
+    <div class="dashboard-header">
+      <div class="dashboard-title"><i class="fas fa-user-md" style="color:#27ae60;margin-right:0.7rem;"></i>Doctor Dashboard</div>
+      <div style="font-size:1.1rem;color:#888;">Welcome, Doctor!</div>
+    </div>
+    <div class="dashboard-cards">
+      <div class="dashboard-card" onclick="window.location.href='appointments.html'">
+        <div class="icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="title">Patient Appointments</div>
+        <div class="count">5</div>
+      </div>
+      <div class="dashboard-card" onclick="window.location.href='reports.html'">
+        <div class="icon"><i class="fas fa-file-medical-alt"></i></div>
+        <div class="title">Reports to Review</div>
+        <div class="count">3</div>
+      </div>
+      <div class="dashboard-card" onclick="window.location.href='messages.html'">
+        <div class="icon"><i class="fas fa-envelope"></i></div>
+        <div class="title">Messages</div>
+        <div class="count">2</div>
+      </div>
+      <div class="dashboard-card" onclick="window.location.href='profile.html'">
+        <div class="icon"><i class="fas fa-user"></i></div>
+        <div class="title">Profile</div>
+        <div class="count"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html> 
